@@ -1,0 +1,90 @@
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+*.egg
+
+# ----- 虚拟环境 -----
+.venv/
+venv/
+env/
+.venv_old/
+working_venv/
+pip-wheel-metadata/
+
+# ----- 运行时产物与本地数据 -----
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+output/
+reports/
+whisper_cache/
+logs/
+*.log
+
+# ----- 打包产物 -----
+*.spec.bak
+MonitorDesktop/
+MonitorPanel/
+*.exe
+*.dll
+
+# ----- 聊天室运行时数据（上传文件与本地库） -----
+src/chatroom/data/
+src/chatroom/*.db
+src/chatroom/data/uploads/
+
+# ----- 语音服务缓存与音频临时文件 -----
+src/voice_service/cache/
+*.webm
+*.m4a
+*.wav.tmp
+
+# ----- 前端依赖与构建 -----
+node_modules/
+src/frontend-src/dist/
+
+# ----- 数据集与训练产物（体积大，不纳入版本控制） -----
+datasets/**/*.jpg
+datasets/**/*.png
+datasets/**/*.zip
+third_party/yolov5/runs/
+third_party/yolov5/datasets/
+runs/
+*.zip
+*.onnx
+*.engine
+
+# ----- 模型权重的大体积实验产物（运行所需权重见 weights/README.md） -----
+weights/*.bak
+*.pt.tmp
+
+# ----- IDE / 编辑器 -----
+.idea/
+.vscode/
+*.iml
+*.bak
+*.orig
+
+# ----- 操作系统 -----
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ----- 本地配置与凭据（含密钥，不要提交） -----
+.env
+.env.local
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.json
+credentials.json

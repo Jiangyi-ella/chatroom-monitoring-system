@@ -1,0 +1,24 @@
+# 统一换行，避免跨平台 CRLF 噪音
+* text=auto eol=lf
+
+# 二进制文件
+*.pt    binary
+*.pth   binary
+*.onnx  binary
+*.pb    binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.webp  binary
+*.mp3   binary
+*.wav   binary
+*.webm  binary
+*.xlsx  binary
+*.docx  binary
+
+# 语言标注
+*.py    text diff=python
+*.go    text diff=golang
+*.md    text diff=markdown
+*.yaml  text
+*.yml   text

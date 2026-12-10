@@ -1,0 +1,58 @@
+# ============================================================
+# 聊天室内容安全监控系统 —— 全部 Python 依赖（单文件）
+#
+# 安装：pip install -r requirements.txt
+# 环境：Python 3.10，CPU 推理即可；Windows / Linux 均适用
+#
+# 下面这行是 PyTorch 官方 CPU 轮子的索引（torch 的 +cpu 版本只在官方索引有，
+# 不在 PyPI；写在这里 pip 会自动一并检索，不需要另外手动指定）。
+# 外部二进制：ffmpeg 需在 PATH 中（语音链路转码为 16kHz 单声道 WAV）
+# Go 文本服务的依赖在 src/text_service/go.mod（go mod tidy 拉取）
+#
+# 下面按板块分区标注，各板块的作用见对应目录的 README。
+# ============================================================
+
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# ---------- [监控后端] src/main.py、src/app ----------
+fastapi==0.135.3
+uvicorn[standard]==0.44.0
+pydantic==2.12.5
+SQLAlchemy==2.0.49
+aiosqlite==0.22.1          # 默认 SQLite
+aiomysql==0.2.0            # 仅当 DATABASE_URL 指向 mysql:// 时需要
+httpx==0.28.1              # 调文本服务 / 任务接口
+aiohttp==3.13.5            # 调语音检测服务
+requests==2.32.5           # 启动自检与脚本调用
+
+# ---------- [图像审核] src/models、src/app/services/my_image_audit.py ----------
+# CPU 版 torch 体积小、开箱即用；要 GPU 请按 https://pytorch.org 换成对应 CUDA 版本
+torch==2.11.0+cpu
+torchvision==0.26.0+cpu
+numpy==1.23.5
+opencv-python==4.11.0.86
+opennsfw2==0.15.2          # NSFW 打分，首次调用下载内置权重（约 23MB）
+Pillow==12.1.1
+pandas==2.3.3              # YOLOv5 内部依赖
+
+# ---------- [语音链路] src/voice_service、任务里的音频分支 ----------
+openai-whisper==20250625  # 首次运行下载 base 权重到 whisper_cache/（约 140MB）
+torchaudio==2.11.0+cpu     # whisper 读音频的备用后端，与 torch 同版本
+flask==3.1.3               # 语音服务自带的 HTTP 外壳
+librosa>=0.10.2            # 音频重采样 / 波形读取
+
+# ---------- [模拟聊天室] src/chatroom ----------
+# 与后端共用上面的 fastapi / uvicorn / SQLAlchemy / httpx / aiohttp，无需另装。
+# 聊天室开发时用的是 fastapi 0.116.1 / uvicorn 0.35.0 / SQLAlchemy 2.0.43，
+# 与后端这一版共用同一份环境即可运行；若想严格按原版本装，自行降到对应版本号。
+
+# ---------- [监控面板] src/frontend（构建产物）、src/frontend-src（源码） ----------
+# 面板是静态产物，由后端直接挂载，Python 侧无额外依赖。
+# 想改前端源码再构建，用 Node 侧依赖：cd src/frontend-src && npm install
+
+# ---------- [桌面端] src/desktop_app.py ----------
+PySide6==6.9.0             # QWebEngineView 外壳
+
+# ---------- [开发与测试] tests/ ----------
+pytest==8.4.2
+pytest-asyncio==1.2.0
