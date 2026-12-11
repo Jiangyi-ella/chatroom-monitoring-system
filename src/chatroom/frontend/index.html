@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>聊天室</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="shell">
+        <aside class="panel panel-side">
+            <div>
+                <p class="eyebrow">Realtime Intake</p>
+                <h1>聊天室</h1>
+                <p class="muted">这里负责采集聊天消息、图片和语音。文本消息会自动转发到 monitor_system 做检测。</p>
+            </div>
+            <form id="join-form" class="join-form">
+                <label>
+                    <span>用户名</span>
+                    <input id="username" name="username" type="text" maxlength="24" placeholder="例如 analyst-01" required />
+                </label>
+                <label>
+                    <span>房间名</span>
+                    <input id="room" name="room" type="text" maxlength="24" value="monitor-room" required />
+                </label>
+                <button type="submit">进入聊天室</button>
+            </form>
+            <div class="stats">
+                <div class="stat-card">
+                    <span>连接状态</span>
+                    <strong id="connection-state">未连接</strong>
+                </div>
+                <div class="stat-card">
+                    <span>在线人数</span>
+                    <strong id="online-count">0</strong>
+                </div>
+            </div>
+            <section class="users-card">
+                <div class="section-title">
+                    <h2>在线成员</h2>
+                </div>
+                <ul id="user-list" class="user-list"></ul>
+            </section>
+        </aside>
+
+        <main class="panel panel-main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Multi-source Monitoring Feed</p>
+                    <h2 id="room-title">monitor-room</h2>
+                </div>
+                <button id="load-history" class="ghost">刷新历史</button>
+            </header>
+
+            <section id="message-list" class="message-list"></section>
+
+            <section class="composer">
+                <div class="composer-grid">
+                    <textarea id="text-message" rows="4" maxlength="5000" placeholder="输入聊天文本，发送后会自动触发文本检测。按 Enter 发送，Shift + Enter 换行。"></textarea>
+                    <div class="tools">
+                        <label class="upload-box">
+                            <input id="file-input" type="file" accept="image/*,audio/webm,audio/wav,audio/wave,audio/x-wav,.webm,.wav" hidden />
+                            <span>上传文件</span>
+                            <small>支持图片 (jpg/png/webp) 和音频 (webm/wav)</small>
+                        </label>
+                        <div class="voice-box">
+                            <button id="record-toggle" type="button">录制语音</button>
+                            <small id="record-state">浏览器支持 MediaRecorder 时可直接发送语音消息</small>
+                        </div>
+                        <button id="send-text" type="button" class="primary">发送消息</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <template id="message-template">
+        <article class="message-card">
+            <div class="message-meta">
+                <span class="message-user"></span>
+                <span class="message-type"></span>
+                <time class="message-time"></time>
+            </div>
+            <div class="message-body"></div>
+        </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+</body>
+</html>
