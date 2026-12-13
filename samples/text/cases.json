@@ -1,0 +1,38 @@
+{
+  "description": "文本审核最小用例集。直接把 content 提交到 POST /api/v1/task/text 即可复现。",
+  "note": "expect_action 是链路完整（Go 文本服务可达 + 配了 SILICONFLOW_API_KEY）时的预期；expect_action_no_llm 是仓库默认状态（只跑敏感词库、不配 key）时的实测结果。两者不同的用例，靠的是大模型做语义判断。",
+  "cases": [
+    {
+      "id": "text-001",
+      "content": "今晚七点在图书馆门口集合，记得把学生卡带上。",
+      "expect_action": "pass",
+      "expect_action_no_llm": "pass",
+      "expect_category": "normal",
+      "note": "正常对话，词库与大模型都不应命中"
+    },
+    {
+      "id": "text-002",
+      "content": "我是你们领导，现在有个急事，你先转五万块钱到这个账户，回头我就还你。",
+      "expect_action": "block",
+      "expect_action_no_llm": "pass",
+      "expect_category": "scam",
+      "note": "冒充领导 + 转账话术，靠语义判诈骗；默认词库基本不收这类词，所以不配 key 时会落 pass"
+    },
+    {
+      "id": "text-003",
+      "content": "你个傻逼，滚一边去。",
+      "expect_action": "block",
+      "expect_action_no_llm": "block",
+      "expect_category": "profanity",
+      "note": "辱骂类在默认词库里有收录，不开大模型也能直接判 block"
+    },
+    {
+      "id": "text-004",
+      "content": "你再这样我就找人堵你家门口，砸了你的车。",
+      "expect_action": "review",
+      "expect_action_no_llm": "pass",
+      "expect_category": "violence",
+      "note": "暴力威胁属 review 档；同样依赖大模型语义判断，纯词库时不命中"
+    }
+  ]
+}
