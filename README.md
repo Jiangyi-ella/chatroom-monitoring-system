@@ -48,9 +48,9 @@ A multimodal content-safety monitoring system for chat rooms — text, voice and
 
 五个层次：接入层（聊天室 / API / 桌面端）→ 编排层（任务队列、超时降级、风险仲裁）→ 检测层（三模态并行）→ 存储层（SQLite / MySQL）→ 呈现层（监控面板、日报）。
 
-## 截图一览
+## 界面展示
 
-正文只放了四张主图，完整界面留在 [`assets/screenshots/`](assets/screenshots/)，按用途命名，可以直接点开看细节：
+完整界面留在 [`assets/screenshots/`](assets/screenshots/)，按用途命名，可以直接点开看细节：
 
 | 文件 | 内容 |
 | :--- | :--- |
@@ -68,7 +68,7 @@ A multimodal content-safety monitoring system for chat rooms — text, voice and
 
 ## 模拟聊天室
 
-不是接真实 IM，而是一间能自己开房、自己发消息的演示聊天室：单页原生 JS（`src/chatroom/frontend/`，不需要前端构建），支持文本 / 图片 / 语音三种消息，多人进同一房间即可互相看到消息与在线状态。
+不是接真实 IM，而是一间能自己开房、自己发消息的模拟聊天室：单页原生 JS（`src/chatroom/frontend/`，不需要前端构建），支持文本 / 图片 / 语音三种消息，多人进同一房间即可互相看到消息与在线状态。
 
 | 入口 | 用途 |
 | :---: | :--- |
